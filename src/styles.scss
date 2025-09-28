@@ -1,20 +1,51 @@
-
 // Include theming for Angular Material with `mat.theme()`.
 // This Sass mixin will define CSS variables that are used for styling Angular Material
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
+
+// Include Material core styles (ripple, typography, density baseline)
+@include mat.core();
+
+:root {
+  @include mat.form-field-overrides(
+    (
+      filled-container-color: #eeeeee,
+      filled-disabled-container-color: #bdbdbd,
+      filled-active-indicator-color: #76abae,
+    )
+  );
+
+  @include mat.slide-toggle-overrides(
+    (
+      label-text-color: white,
+    )
+  );
+}
 
 html {
-  @include mat.theme((
-    color: (
-      primary: mat.$cyan-palette,
-      tertiary: mat.$orange-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  @include mat.tabs-overrides(
+    (
+      active-focus-indicator-color: white,
+      active-focus-label-text-color: white,
+      active-label-text-color: #76abae,
+      inactive-label-text-color: #76abae,
+      inactive-hover-label-text-color: white,
+      inactive-focus-label-text-color: white,
+    )
+  );
 }
 
 body {
@@ -26,7 +57,9 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  // background-color: #eeeeee;
+  background-image: url("../public/white-bg.jpg");
+  background: cover;
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
@@ -35,5 +68,17 @@ body {
 }
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Ensure the card's content area fills the card height so children can be 100% tall */
+.example-card .mat-mdc-card-content {
+  height: 100%;
+  display: flex;
+}
