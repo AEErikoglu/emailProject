@@ -16,15 +16,37 @@ import { MatButtonModule } from '@angular/material/button';
   template: `
     <mat-toolbar>
       <span>EmailGen</span>
-      @if (!authService.linked()) {
+      @if (authService.linked()) {
       <button (click)="authService.loginWithGoogle()" mat-raised-button>
         mit Google einloggen
       </button>
       } @else {
-      <p>eingeloggt als {{ authService.email() }}</p>
-      <button mat-raised-button (click)="disconnect()">trennen</button>
+
+      <div class="tool-bar-btn-box">
+        <div class="tool-bar-btn">
+          <p>Meine Sugnaturen</p>
+        </div>
+        <div class="tool-bar-btn"><p>Rückmeldung generieren</p></div>
+        <div class="tool-bar-btn"><p>Sprache</p></div>
+      </div>
+
+      <button
+        style="background-color: red;"
+        matButton="filled"
+        (click)="disconnect()"
+      >
+        trennen
+      </button>
       }
     </mat-toolbar>
+    @if (!authService.linked()) {
+    <div class="verifier-box">
+      <p class="text-align: center;">
+        eingeloggt als {{ authService.email() }}
+      </p>
+    </div>
+
+    }
     <mat-card class="example-card" appearance="outlined">
       <app-form
         [emails]="reactiveKeywords()"
@@ -45,6 +67,40 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [FormComponent, MatCardModule, MatToolbarModule, MatButtonModule],
   styles: [
     `
+      .tool-bar-btn-box {
+        display: flex;
+        flex-direction: row;
+        color: white;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        width: 40%;
+      }
+      .tool-bar-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding-right: 1rem;
+        padding-left: 1rem;
+        font-size: 18px;
+        width: 33%;
+      }
+
+      .tool-bar-btn > p {
+      }
+
+      .tool-bar-btn:hover {
+        cursor: pointer;
+        background-color: #31363ff8;
+      }
+
+      .verifier-box {
+        margin: auto;
+        width: 70vw;
+        text-align: center;
+        padding-top: 2rem;
+      }
       mat-toolbar {
         position: sticky;
         top: 0;
@@ -52,6 +108,7 @@ import { MatButtonModule } from '@angular/material/button';
         display: flex;
         justify-content: space-around;
         z-index: 100;
+        height: 8vh;
       }
 
       mat-toolbar > span {

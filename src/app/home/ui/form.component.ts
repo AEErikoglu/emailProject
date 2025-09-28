@@ -15,7 +15,11 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonModule } from '@angular/material/button';
-import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
+import {
+  MatChipInput,
+  MatChipInputEvent,
+  MatChipsModule,
+} from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EmailDraft } from '../../shared/interfaces/email-draft';
@@ -75,10 +79,20 @@ import { AuthService } from '../../shared/services/auth.service';
               }
             </mat-chip-grid>
             <input
-              placeholder="New keyword..."
+              placeholder="press enter or + to add email..."
               [matChipInputFor]="reactiveChipGrid"
               (matChipInputTokenEnd)="onAddReactiveKeyword($event)"
+              #emailChipInput="matChipInput"
             />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              aria-label="E-Mail-Adresse hinzufügen"
+              (click)="onAddReactiveKeywordFromButton(emailChipInput)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
           </mat-form-field>
           <mat-form-field class="full-width">
             <mat-label>CC (E-Mail-Adresse)</mat-label>
@@ -99,10 +113,20 @@ import { AuthService } from '../../shared/services/auth.service';
               }
             </mat-chip-grid>
             <input
-              placeholder="New keyword..."
+              placeholder="Press enter or + to add CC..."
               [matChipInputFor]="reactiveChipGridCC"
               (matChipInputTokenEnd)="onAddReactiveKeywordCC($event)"
+              #ccChipInput="matChipInput"
             />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              aria-label="CC-Adresse hinzufuegen"
+              (click)="onAddReactiveKeywordCCFromButton(ccChipInput)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
           </mat-form-field>
           <div class="toggle-row">
             <mat-slide-toggle
@@ -478,6 +502,15 @@ export class FormComponent {
     }
   }
 
+  onAddReactiveKeywordFromButton(chipInput: MatChipInput) {
+    const inputElement = chipInput.inputElement as HTMLInputElement;
+    const value = (inputElement?.value || '').trim();
+    if (value) {
+      this.addReactiveKeyword.emit(value);
+    }
+    chipInput.clear();
+  }
+
   onAddReactiveKeywordCC(event: MatChipInputEvent) {
     const value = (event.value || '').trim();
     if (value) {
@@ -486,6 +519,15 @@ export class FormComponent {
     if (event.chipInput) {
       event.chipInput.clear();
     }
+  }
+
+  onAddReactiveKeywordCCFromButton(chipInput: MatChipInput) {
+    const inputElement = chipInput.inputElement as HTMLInputElement;
+    const value = (inputElement?.value || '').trim();
+    if (value) {
+      this.addReactiveKeywordCC.emit(value);
+    }
+    chipInput.clear();
   }
 
   onSubjectToggle(isChecked: boolean) {
