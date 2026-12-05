@@ -1,59 +1,68 @@
 # EmailProject
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.5.
+EmailProject is an Angular application with server-side rendering and a companion .NET email-generation API.
 
-## Development server
+## Technology
 
-To start a local development server, run:
+- Angular 20
+- Angular Material
+- Angular SSR
+- Express server entry point
+- .NET API backend
+- TypeScript and RxJS
 
-```bash
-ng serve
-```
+## Requirements
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js and npm
+- .NET SDK compatible with the backend project
+- The backend project available at `../backend/EmailGeneratorApi`
 
-## Code scaffolding
+## Setup
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install frontend dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Development
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Start the frontend and backend together:
 
 ```bash
-ng test
+npm run dev
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Or run them separately:
 
 ```bash
-ng e2e
+npm run start:frontend
+npm run start:backend
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The backend command uses `dotnet watch` and the HTTPS launch profile configured in the .NET project.
 
-## Additional Resources
+## Build and test
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm run build
+npm test
+```
+
+To run the generated SSR server after a production build:
+
+```bash
+npm run serve:ssr:emailProject
+```
+
+## Status
+
+The project is under development. Backend endpoints and email-generation workflows may evolve.
+
+## Security
+
+Keep SMTP credentials, API keys, connection strings and local environment files out of source control.
+
+## License
+
+No license has been specified yet.
